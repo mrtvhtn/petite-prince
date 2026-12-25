@@ -1,281 +1,49 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Le Petit Prince • Двуязычный Салон</title>
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(circle at top,#142442,#070d19 78%);color:#f5efe4;font-family:Georgia,serif;min-height:100vh}
-  .wrap{max-width:700px;margin:0 auto;padding:16px 14px 48px}
-  .bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-  .pill{background:rgba(217,188,117,.14);border:1px solid #c9a654;color:#ffe08a;padding:6px 12px;border-radius:20px;font-size:12.5px;cursor:pointer;font-family:Georgia,serif}
-  .pill.on{background:#c9a654;color:#0b1324;font-weight:bold}
-  h1{text-align:center;color:#ffe08a;font-weight:normal;font-size:25px;margin:4px 0 2px;letter-spacing:.5px}
-  .sub{text-align:center;font-size:11.5px;color:#cbb994;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px}
-  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 16px}
-  .tab{text-align:center;padding:9px 6px;border-radius:12px;border:1px solid rgba(201,166,84,.4);background:rgba(12,22,42,.7);color:#cbb994;font-size:13px;cursor:pointer}
-  .tab.act{background:linear-gradient(135deg,#d9bc75,#b88c3a);color:#0b1324;font-weight:bold;border-color:#ffe08a}
-  .card{background:rgba(13,24,46,.88);border:1px solid rgba(201,166,84,.45);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
-  .bilingual{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
-  @media(max-width:600px){.bilingual{grid-template-columns:1fr}}
-  .col-fr{background:rgba(255,224,138,.05);padding:12px;border-radius:12px;border-left:3px solid #ffe08a;line-height:1.65;font-size:15.5px}
-  .col-ru{background:rgba(255,255,255,.03);padding:12px;border-radius:12px;border-left:3px solid #7c98b6;line-height:1.6;font-size:14.5px;color:#dfd6c7}
-  .w{color:#ffe08a;border-bottom:1px dashed #ffe08a;cursor:pointer;padding:0 2px;border-radius:4px}
-  .w:hover{background:rgba(255,224,138,.2)}
-  .btn{background:linear-gradient(135deg,#e2c478,#b68938);color:#0b1324;border:none;padding:9px 16px;border-radius:20px;font-weight:bold;font-size:13.5px;cursor:pointer;font-family:Georgia,serif}
-  .mentor{background:#081020;border:1.5px solid #ffe08a;border-radius:14px;padding:14px;margin-top:14px}
-  .msg-u{text-align:right;margin:8px 0}
-  .msg-u span{display:inline-block;background:rgba(201,166,84,.25);border:1px solid #c9a654;padding:8px 13px;border-radius:14px;font-size:14px;color:#fff}
-  .msg-b{text-align:left;margin:8px 0;background:#081020;border:1px solid rgba(201,166,84,.5);padding:11px 14px;border-radius:14px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#142442,#070d19 78%);color:#f5efe4;font-family:Georgia,serif;min-height:100vh}
+.wrap{max-width:700px;margin:0 auto;padding:16px 14px 48px}.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.pill{background:rgba(217,188,117,.14);border:1px solid #c9a654;color:#ffe08a;padding:6px 12px;border-radius:20px;font-size:12.5px;cursor:pointer;font-family:Georgia,serif}
+.pill.on{background:#c9a654;color:#0b1324;font-weight:bold}h1{text-align:center;color:#ffe08a;font-weight:normal;font-size:24px;margin:4px 0}
+.sub{text-align:center;font-size:11.5px;color:#cbb994;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 16px}.tab{text-align:center;padding:9px 6px;border-radius:12px;border:1px solid rgba(201,166,84,.4);background:rgba(12,22,42,.7);color:#cbb994;font-size:13px;cursor:pointer}
+.tab.act{background:linear-gradient(135deg,#d9bc75,#b88c3a);color:#0b1324;font-weight:bold}.card{background:rgba(13,24,46,.88);border:1px solid rgba(201,166,84,.45);border-radius:16px;padding:16px;margin-bottom:14px}
+.bilingual{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}@media(max-width:600px){.bilingual{grid-template-columns:1fr}}
+.col-fr{background:rgba(255,224,138,.06);padding:12px;border-radius:12px;border-left:3px solid #ffe08a;line-height:1.65;font-size:15.5px}
+.col-ru{background:rgba(255,255,255,.03);padding:12px;border-radius:12px;border-left:3px solid #7c98b6;line-height:1.6;font-size:14.5px;color:#dfd6c7}
+.btn{background:linear-gradient(135deg,#e2c478,#b68938);color:#0b1324;border:none;padding:9px 16px;border-radius:20px;font-weight:bold;font-size:13.5px;cursor:pointer}
+.mentor{background:#081020;border:1.5px solid #ffe08a;border-radius:14px;padding:14px;margin-top:14px}.msg-u{text-align:right;margin:8px 0}
+.msg-u span{display:inline-block;background:rgba(201,166,84,.25);border:1px solid #c9a654;padding:8px 13px;border-radius:14px;font-size:14px;color:#fff}
+.msg-b{text-align:left;margin:8px 0;background:#081020;border:1px solid rgba(201,166,84,.5);padding:11px 14px;border-radius:14px}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <script>
-var AI_URL = 'https://wild-cloud-24ff.' + 'mrtvhtn.workers.dev';
-var TAB = 0, CH = 0, SOUND = false, ACTX = null, GAIN = null, TIMER = null;
-var WORDS = {
-  mouton: { fr: 'Dessine-moi un mouton', tr: '[дэси́н-муа́ эн муто́н]', pos: 'Повелительное наклонение + местоимение',
-    note: 'Буквально: «Нарисуй мне барашка». Безударная «e» в конце слова не читается, а сочетание «ou» всегда даёт чистый звук [у].',
-    ex: 'Dessine-moi une étoile — Нарисуй мне звезду.' },
-  grande: { fr: 'Les grandes personnes', tr: '[лэ гранд пэрсо́н]', pos: 'Существительное мн. числа',
-    note: 'Так Маленький принц называет взрослых — «большие люди». Конечная «s» не произносится, но артикль «les» [лэ] показывает множественное число.',
-    ex: 'Les grandes personnes ne comprennent jamais rien — Взрослые никогда ничего не понимают.' },
-  apprivoiser: { fr: 'Apprivoiser', tr: '[апривуазэ́]', pos: 'Глагол 1-й группы',
-    note: 'Главное слово книги — «приручить», или «создать узы» (créer des liens). Буквосочетание «oi» всегда читается как [уа].',
-    ex: 'Tu deviens responsable de ce que tu as apprivoisé — Ты в ответе за тех, кого приручил.' },
-  liens: { fr: 'Créer des liens', tr: '[крээ́ дэ льен]', pos: 'Устойчивое выражение',
-    note: '«Создать узы / тонкие нити привязанности». Звук «en» в слове liens — носовой: произнеси мягкое [э] в нос, не закрывая рот на «н».',
-    ex: 'Nous avons créé des liens — Мы связали себя узами.' },
-  essentiel: { fr: 'L’essentiel est invisible', tr: '[лэсансье́ль э тэнвизи́бль]', pos: 'Ключевая фраза притчи',
-    note: '«Самое главное невидимо». Работает французское связывание (liaison): буква «t» в слове «est» соединяется со следующим гласным «i» -> [э-тэнвизибль].',
-    ex: 'On ne voit bien qu’avec le cœur — Зорко одно лишь сердце.' },
-  coeur: { fr: 'Avec le cœur', tr: '[авэ́к лё кёр]', pos: 'Существительное муж. рода',
-    note: '«Сердцем». Буква «œu» даёт глубокий округлый звук [ё], как в слове «мёд», а буква «r» в конце произносится мягко.',
-    ex: 'De tout mon cœur — От всего моего сердца.' },
-  rose: { fr: 'Ma rose à moi', tr: '[ма роз а муа́]', pos: 'Разговорный оборот',
-    note: '«Моя собственная, единственная роза». Добавление «à moi» в конце подчёркивает нежность и личную принадлежность.',
-    ex: 'C’est mon secret à moi — Это мой личный секрет.' },
-  etoiles: { fr: 'Les étoiles qui rient', tr: '[лэ зэтуа́ль ки ри]', pos: 'Поэтический образ',
-    note: '«Звёзды, которые смеются». Снова слышим связывание: «les + étoiles» звучит слитно как [лэ-зэтуаль].',
-    ex: 'Tu auras des étoiles qui savent rire — У тебя будут звёзды, которые умеют смеяться.' },
-  souvenir: { fr: 'Se souvenir', tr: '[сё сувни́р]', pos: 'Возвратный глагол',
-    note: '«Вспоминать / помнить» — слово, объединяющее «Маленького принца» и «Песнь о Жемчужине». В середине беглая «e» проглатывается: [сув-нир].',
-    ex: 'Je me souviens de mon royaume — Я помню о своём царстве.' }
+var AI_URL='https://wild-cloud-24ff.'+'mrtvhtn.workers.dev',TAB=0,CH=0,SOUND=false,ACTX=null,GAIN=null,TIMER=null;
+function el(t,c,h,s){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;if(s)e.style.cssText=s;return e;}
+var WORDS={
+mouton:{fr:'Dessine-moi un mouton',tr:'[дэсин-муа эн мутон]',note:'Нарисуй мне барашка. Безударная e на конце не читается, ou даёт чистый звук [у].',ex:'Dessine-moi une étoile — Нарисуй мне звезду.'},
+grande:{fr:'Les grandes personnes',tr:'[лэ гранд пэрсон]',note:'Взрослые (буквально «большие люди»). Конечная s не читается, артикль les [лэ] показывает мн. число.',ex:'Les grandes personnes ne comprennent jamais rien.'},
+apprivoiser:{fr:'Apprivoiser',tr:'[апривуазэ]',note:'Приручить / создать узы. Сочетание oi во французском всегда читается как [уа].',ex:'Tu deviens responsable de ce que tu as apprivoisé.'},
+essentiel:{fr:'L’essentiel est invisible',tr:'[лэсансьель э тэнвизибль]',note:'Самое главное невидимо. Работает связывание (liaison): t в слове est соединяется с i -> [э-тэнвизибль].',ex:'On ne voit bien qu’avec le cœur — Зорко одно лишь сердце.'},
+coeur:{fr:'Avec le cœur',tr:'[авэк лё кёр]',note:'Сердцем. Буква œu даёт округлый звук [ё], как в слове «мёд», r на конце произносится мягко.',ex:'De tout mon cœur — От всего сердца.'},
+etoiles:{fr:'Les étoiles qui rient',tr:'[лэ зэтуаль ки ри]',note:'Звёзды, которые смеются. Снова связывание: les + étoiles звучит слитно как [лэ-зэтуаль].',ex:'Tu auras des étoiles qui savent rire.'},
+souvenir:{fr:'Se souvenir',tr:'[сё сувнир]',note:'Вспоминать / помнить — слово, связывающее Маленького принца и Песнь о Жемчужине.',ex:'Je me souviens de mon royaume.'}
 };
-
-var CHAPTERS = [
-  { num: 'Chapitre I • Глава I', title: 'Удав, слон и взрослые',
-    fr: 'Lorsque j’avais six ans j’ai vu, une fois, une magnifique image. <span class="w" data-w="grande">Les grandes personnes</span> m’ont conseillé de laisser de côté les dessins de serpents boas et de m’intéresser plutôt à la géographie et à la grammaire.',
-    ru: 'Когда мне было шесть лет, я увидел однажды удивительную картинку. Взрослые посоветовали мне оставить рисунки удавов и побольше интересоваться географией и грамматикой.' },
-  { num: 'Chapitre II • Глава II', title: 'Встреча в пустыне Сахара',
-    fr: 'J’ai ainsi vécu seul, sans personne avec qui parler véritablement, jusqu’à une panne dans le désert du Sahara. Alors une petite voix extraordinaire m’a dit : « S’il vous plaît… <span class="w" data-w="mouton">dessine-moi un mouton</span> ! »',
-    ru: 'Так я жил в одиночестве, и не с кем было по-настоящему поговорить, пока не случилась поломка в пустыне Сахара. И тогда необыкновенный голосок сказал мне: «Пожалуйста… нарисуй мне барашка!»' },
-  { num: 'Chapitre VIII • Глава VIII', title: 'Тайна единственной Розы',
-    fr: 'J’ai bien vite appris à mieux connaître cette fleur. Elle n’était pas modeste, elle était si émouvante ! Le Petit Prince comprit alors qu’elle était <span class="w" data-w="rose">sa rose à lui</span>, unique au monde.',
-    ru: 'Очень скоро я узнал этот цветок получше. Она не отличалась скромностью, но была такой трогательной! Маленький принц понял тогда, что это его собственная роза, единственная во всём мире.' },
-  { num: 'Chapitre XXI • Глава XXI (Часть 1)', title: 'Встреча с Лисом: что значит «приручить»',
-    fr: '« Je ne puis pas jouer avec toi, dit le renard. Je ne suis pas apprivoisé. — Qu’est-ce que signifie <span class="w" data-w="apprivoiser">apprivoiser</span> ? — C’est une chose trop oubliée, dit le renard. Ça signifie <span class="w" data-w="liens">créer des liens</span>… »',
-    ru: '«Я не могу с тобой играть, — сказал Лис. — Я не приручён. — А что такое приручить? — Это давно забытое понятие, — ответил Лис. — Оно означает создать узы…»' },
-  { num: 'Chapitre XXI • Глава XXI (Часть 2)', title: 'Секрет Лиса: зорко одно лишь сердце',
-    fr: '« Voici mon secret. Il est très simple : on ne voit bien qu’<span class="w" data-w="coeur">avec le cœur</span>. <span class="w" data-w="essentiel">L’essentiel est invisible</span> pour les yeux. »',
-    ru: '«Вот мой секрет, он очень прост: зорко одно лишь сердце. Самое главное глазами не увидишь».' },
-  { num: 'Chapitre XXVI • Глава XXVI', title: 'Звёзды, которые умеют смеяться',
-    fr: '« Quand tu regarderas le ciel, la nuit, puisque j’habiterai dans l’une d’elles, ce sera pour toi comme si riaient toutes les étoiles. Tu auras, toi, <span class="w" data-w="etoiles">des étoiles qui rient</span> ! »',
-    ru: '«Когда ты посмотришь ночью на небо, ведь я буду жить на одной из звёзд, для тебя все звёзды словно засмеются. У тебя будут звёзды, которые умеют смеяться!»' },
-  { num: 'Épilogue • Эпилог', title: 'Память о звёздном доме',
-    fr: 'Et si vous passez par le désert, ne vous pressez pas, attendez un peu juste sous l’étoile. Il faut toujours <span class="w" data-w="souvenir">se souvenir</span> de ce qui fait battre notre cœur.',
-    ru: 'И если вы окажетесь в пустыне, не спешите, постойте немного прямо под этой звездой. Нужно всегда помнить о том, от чего бьётся наше сердце.' }
+var CHAPTERS=[
+{num:'Chapitre I • Глава I',title:'Удав, слон и взрослые',words:['grande'],fr:'Lorsque j’avais six ans j’ai vu une magnifique image. Les grandes personnes m’ont conseillé de laisser de côté les dessins de serpents boas.',ru:'Когда мне было шесть лет, я увидел удивительную картинку. Взрослые посоветовали мне оставить рисунки удавов.'},
+{num:'Chapitre II • Глава II',title:'Встреча в пустыне Сахара',words:['mouton'],fr:'Une petite voix extraordinaire m’a dit : « S’il vous plaît… dessine-moi un mouton ! »',ru:'Необыкновенный голосок сказал мне: «Пожалуйста… нарисуй мне барашка!»'},
+{num:'Chapitre XXI • Глава XXI',title:'Встреча с Лисом: что значит «приручить»',words:['apprivoiser','coeur','essentiel'],fr:'« Qu’est-ce que signifie apprivoiser ? — Ça signifie créer des liens. On ne voit bien qu’avec le cœur. L’essentiel est invisible pour les yeux. »',ru:'«А что такое приручить? — Это означает создать узы. Зорко одно лишь сердце. Самое главное глазами не увидишь».'},
+{num:'Chapitre XXVI • Глава XXVI',title:'Звёзды, которые умеют смеяться',words:['etoiles','souvenir'],fr:'« Quand tu regarderas le ciel, la nuit, tu auras des étoiles qui rient ! Il faut toujours se souvenir de son étoile. »',ru:'«Когда ты посмотришь ночью на небо, у тебя будут звёзды, которые умеют смеяться! Нужно всегда помнить о своей звезде».'}
 ];
-var CHAT = [
-  { role: 'bot',
-    fr: 'Bonsoir, ma chère amie ! Je suis Antoine, ton compagnon de lecture.',
-    ru: 'Добрый вечер, мой дорогой друг! Я Антуан, твой собеседник в этом книжном салоне. Напиши или скажи в микрофон 🎙 любую фразу на русском или французском — мы разберём слова из главы и потренируем красивое произношение!' }
-];
-
-var CHIPS = ['Bonjour Antoine !', 'Как сказать «Я тебя приручил»?', 'Объясни связывание слов', 'Поговори со мной о звёздах'];
-
-function toggleSound() {
-  if (!SOUND) {
-    if (!ACTX) {
-      ACTX = new (window.AudioContext || window.webkitAudioContext)();
-      var b = ACTX.createBuffer(1, ACTX.sampleRate * 4, ACTX.sampleRate), d = b.getChannelData(0), l = 0;
-      for (var i = 0; i < d.length; i++) { var w = Math.random() * 2 - 1; d[i] = (l + 0.02 * w) / 1.02; l = d[i]; d[i] *= 1.5; }
-      var s = ACTX.createBufferSource(); s.buffer = b; s.loop = true;
-      var f = ACTX.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 280;
-      GAIN = ACTX.createGain(); GAIN.gain.value = 0.03;
-      s.connect(f); f.connect(GAIN); GAIN.connect(ACTX.destination); s.start();
-    }
-    if (ACTX.state === 'suspended') ACTX.resume();
-    SOUND = true;
-    var notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
-    TIMER = setInterval(function() {
-      if (!SOUND || !ACTX) return;
-      var o = ACTX.createOscillator(), g = ACTX.createGain();
-      o.type = 'sine'; o.frequency.value = notes[Math.floor(Math.random() * notes.length)];
-      g.gain.setValueAtTime(0.0001, ACTX.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.015, ACTX.currentTime + 0.2);
-      g.gain.exponentialRampToValueAtTime(0.0001, ACTX.currentTime + 3.0);
-      o.connect(g); g.connect(ACTX.destination); o.start(); o.stop(ACTX.currentTime + 3.1);
-    }, 3400);
-  } else {
-    SOUND = false; clearInterval(TIMER); if (GAIN) GAIN.gain.value = 0.0001;
-  }
-  render();
-}
-
-function speakFr(text) {
-  if (!window.speechSynthesis) return;
-  window.speechSynthesis.cancel();
-  var clean = String(text || '').replace(/<[^>]+>/g, '').replace(/[*#_`~]/g, '');
-  var u = new SpeechSynthesisUtterance(clean);
-  u.lang = 'fr-FR';
-  var vs = window.speechSynthesis.getVoices();
-  var fr = vs.filter(function(v) { return v.lang.indexOf('fr') !== -1; })[0];
-  if (fr) u.voice = fr;
-  u.rate = 0.88;
-  window.speechSynthesis.speak(u);
-}
-
-function showWord(id) {
-  var w = WORDS[id];
-  if (!w) return;
-  var box = document.getElementById('wcard');
-  box.style.display = 'block';
-  box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center">'
-    + '<b style="color:#ffe08a;font-size:17px">' + w.fr + '</b>'
-    + '<button class="pill" data-say="' + id + '">🔊 Слушать по-французски</button></div>'
-    + '<div style="color:#a8e6cf;font-size:13px;margin:4px 0">' + w.tr + ' • <i>' + w.pos + '</i></div>'
-    + '<p style="font-size:13.5px;margin:6px 0;line-height:1.5">' + w.note + '</p>'
-    + '<div style="font-size:13px;color:#d9bc75;background:rgba(255,255,255,.04);padding:8px;border-radius:8px">✨ В речи: <i>' + w.ex + '</i></div>';
-  speakFr(w.fr);
-}
-
-document.addEventListener('click', function(e) {
-  var wid = e.target.getAttribute('data-w');
-  if (wid) showWord(wid);
-  var sid = e.target.getAttribute('data-say');
-  if (sid && WORDS[sid]) speakFr(WORDS[sid].fr);
-  var cid = e.target.getAttribute('data-chip');
-  if (cid !== null) sendMsg(CHIPS[Number(cid)]);
-  var mid = e.target.getAttribute('data-msg');
-  if (mid !== null) speakFr(CHAT[Number(mid)].fr);
-});
-function micFr() {
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var st = document.getElementById('fstat');
-  if (!SR) { if (st) st.textContent = 'Для микрофона откройте в Chrome или Safari'; return; }
-  var r = new SR();
-  r.lang = 'fr-FR';
-  if (st) st.textContent = '🎙 Слушаю ваш французский... Говорите!';
-  r.onresult = function(e) { if (st) st.textContent = ''; sendMsg(e.results[0][0].transcript); };
-  r.onerror = function() {
-    var r2 = new SR(); r2.lang = 'ru-RU';
-    r2.onresult = function(e) { if (st) st.textContent = ''; sendMsg(e.results[0][0].transcript); };
-    r2.start();
-  };
-  r.start();
-}
-
-function sendMsg(preset) {
-  var inp = document.getElementById('finp');
-  var q = (preset || (inp ? inp.value : '')).trim();
-  if (!q) return;
-  if (inp) inp.value = '';
-  CHAT.push({ role: 'user', text: q });
-  CHAT.push({ role: 'bot', fr: 'Un instant...', ru: 'Антуан подбирает красивый французский ответ...' });
-  render();
-
-  var prompt = 'Ты — интеллигентный французский друг и наставник Антуан, с которым читательница изучает французский язык по книге «Маленький принц». Ответь на её реплику («' + q + '») тепло и галантно: дай естественную фразу на красивом французском языке, сразу дай точный перевод на русский и кратко объясни 1–2 интересных слова или правила чтения (без звёздочек).';
-
-  fetch(AI_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: prompt, mode: 'french', lang: 'ru' })
-  })
-  .then(function(r) { return r.json(); })
-  .then(function(d) {
-    CHAT.pop();
-    var ans = (d.reply || 'C’est merveilleux ! Как здорово у тебя получается!').replace(/\*\*/g, '');
-    var firstLine = ans.split('\n')[0] || 'Très bien !';
-    CHAT.push({ role: 'bot', fr: firstLine, ru: ans });
-    render();
-    speakFr(firstLine);
-  })
-  .catch(function() {
-    CHAT.pop();
-    var fb = 'On ne voit bien qu’avec le cœur — Зорко одно лишь сердце! Попробуй произнести эту фразу вслух, связывая слова плавно.';
-    CHAT.push({ role: 'bot', fr: 'On ne voit bien qu’avec le cœur.', ru: fb });
-    render();
-    speakFr('On ne voit bien qu’avec le cœur.');
-  });
-}
-
-function render() {
-  var app = document.getElementById('app');
-  var c = CHAPTERS[CH];
-  var body = '';
-
-  if (TAB === 0) {
-    body = '<div class="card">'
-      + '<div class="sub">' + c.num + '</div>'
-      + '<h2 style="color:#ffe08a;margin:4px 0 8px;font-weight:normal;text-align:center">' + c.title + '</h2>'
-      + '<div style="text-align:center;margin-bottom:8px">'
-      + '<button class="btn" onclick="speakFr(CHAPTERS[CH].fr)">🔊 Слушать главу на французском</button>'
-      + '</div>'
-      + '<div style="text-align:center;font-size:12px;color:#cbb994">Нажмите на любое золотое слово в тексте, чтобы разобрать его с наставником</div>'
-      + '<div class="bilingual">'
-      + '<div class="col-fr">' + c.fr + '</div>'
-      + '<div class="col-ru">' + c.ru + '</div>'
-      + '</div>'
-      + '<div id="wcard" class="mentor" style="display:none"></div>'
-      + '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">'
-      + '<button class="pill" onclick="CH--;render()" ' + (CH === 0 ? 'disabled style="opacity:.3"' : '') + '>← Предыдущая</button>'
-      + '<span style="font-size:12.5px;color:#cbb994">Глава ' + (CH + 1) + ' из ' + CHAPTERS.length + '</span>'
-      + '<button class="pill" onclick="CH++;render()" ' + (CH === CHAPTERS.length - 1 ? 'disabled style="opacity:.3"' : '') + '>Следующая →</button>'
-      + '</div></div>';
-  } else if (TAB === 1) {
-    var msgs = CHAT.map(function(m, i) {
-      if (m.role === 'user') return '<div class="msg-u"><span>' + m.text + '</span></div>';
-      return '<div class="msg-b"><div style="display:flex;justify-content:space-between;align-items:center">'
-        + '<b style="color:#ffe08a;font-size:15px">' + m.fr + '</b>'
-        + '<button class="pill" style="padding:2px 8px;font-size:11px" data-msg="' + i + '">🔊</button></div>'
-        + '<div style="font-size:13.5px;color:#efe8dc;margin-top:5px;line-height:1.5">' + m.ru + '</div></div>';
-    }).join('');
-    body = '<div class="card"><div class="sub">Салон французской речи • Беседа с Антуаном</div>'
-      + '<div style="max-height:280px;overflow-y:auto;padding-right:4px">' + msgs + '</div>'
-      + '<div id="fstat" style="font-size:12px;color:#a8e6cf;margin:6px 0"></div>'
-      + '<div style="margin:6px 0">' + CHIPS.map(function(x, i) { return '<button class="pill" style="margin:2px;font-size:11.5px" data-chip="' + i + '">' + x + '</button>'; }).join('') + '</div>'
-      + '<form onsubmit="event.preventDefault();sendMsg()" style="display:flex;gap:6px;margin-top:8px">'
-      + '<button type="button" class="pill" onclick="micFr()">🎙</button>'
-      + '<input id="finp" placeholder="Напиши или скажи по-французски / по-русски..." style="flex:1;padding:10px;border-radius:12px;border:1px solid #c9a654;background:#070d19;color:#ffe08a;font-family:Georgia,serif;font-size:14px">'
-      + '<button type="submit" class="btn" style="padding:8px 16px">➤</button>'
-      + '</form></div>';
-  } else {
-    var list = Object.keys(WORDS).map(function(k) {
-      var w = WORDS[k];
-      return '<div style="padding:10px;border-bottom:1px solid rgba(201,166,84,.25)">'
-        + '<div style="display:flex;justify-content:space-between;align-items:center">'
-        + '<b style="color:#ffe08a">' + w.fr + '</b>'
-        + '<button class="pill" style="padding:2px 8px;font-size:11px" data-say="' + k + '">🔊</button></div>'
-        + '<div style="font-size:12px;color:#a8e6cf">' + w.tr + '</div>'
-        + '<div style="font-size:13px;color:#dfd6c7;margin-top:3px">' + w.note + '</div></div>';
-    }).join('');
-    body = '<div class="card"><div class="sub">Золотой словарь «Маленького принца»</div>' + list + '</div>';
-  }
-
-  var tabs = ['1. Книга и разбор', '2. Салон (Диалог)', '3. Золотой словарь'];
-  app.innerHTML = '<div class="bar">'
-    + '<button class="pill ' + (SOUND ? 'on' : '') + '" onclick="toggleSound()">' + (SOUND ? '✨ Звёзды и ветер: ВКЛ' : '✨ Звёзды и ветер') + '</button>'
-    + '<span style="font-size:12px;color:#cbb994">Подарок для Ларисы • Французский салон</span>'
-    + '</div>'
-    + '<div class="sub">Antoine de Saint-Exupéry • Édition Bilingue</div>'
-    + '<h1>Le Petit Prince • Маленький принц</h1>'
-    + '<div class="tabs">' + tabs.map(function(t, i) { return '<div class="tab ' + (TAB === i ? 'act' : '') + '" onclick="TAB=' + i + ';render()">' + t + '</div>'; }).join('') + '</div>'
-    + body;
-}
-render();
-</script>
-</body>
-</html>
+var CHAT=[{role:'bot',fr:'Bonsoir, ma chère amie ! Je suis Antoine.',ru:'Добрый вечер! Я Антуан, твой французский собеседник. Напиши или скажи в микрофон 🎙 любую фразу на русском или французском — мы разберём слова и потренируем произношение!'}];
+var CHIPS=['Bonjour Antoine !','Как сказать «Я тебя приручил»?','Объясни связывание слов','Поговори со мной о звёздах'];
+function toggleSound(){if(!SOUND){if(!ACTX){ACTX=new(window.AudioContext||window.webkitAudioContext)();var b=ACTX.createBuffer(1,ACTX.sampleRate*4,ACTX.sampleRate),d=b.getChannelData(0),l=0;for(var i=0;i<d.length;i++){var w=Math.random()*2-1;d[i]=(l+0.02*w)/1.02;l=d[i];d[i]*=1.5;}var s=ACTX.createBufferSource();s.buffer=b;s.loop=true;var f=ACTX.createBiquadFilter();f.type='lowpass';f.frequency.value=280;GAIN=ACTX.createGain();GAIN.gain.value=0.03;s.connect(f);f.connect(GAIN);GAIN.connect(ACTX.destination);s.start();}if(ACTX.state==='suspended')ACTX.resume();SOUND=true;var notes=[523.25,659.25,783.99,987.77];TIMER=setInterval(function(){if(!SOUND||!ACTX)return;var o=ACTX.createOscillator(),g=ACTX.createGain();o.type='sine';o.frequency.value=notes[Math.floor(Math.random()*notes.length)];g.gain.setValueAtTime(0.0001,ACTX.currentTime);g.gain.exponentialRampToValueAtTime(0.015,ACTX.currentTime+0.2);g.gain.exponentialRampToValueAtTime(0.0001,ACTX.currentTime+3);o.connect(g);g.connect(ACTX.destination);o.start();o.stop(ACTX.currentTime+3.1);},3400);}else{SOUND=false;clearInterval(TIMER);if(GAIN)GAIN.gain.value=0.0001;}render();}
+function speakFr(t){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t||'').replace(/[*#_`~]/g,''));u.lang='fr-FR';u.rate=0.88;window.speechSynthesis.speak(u);}
+function showWord(id){var w=WORDS[id],box=document.getElementById('wcard');if(!w||!box)return;box.style.display='block';box.innerHTML='';var top=el('div','','','display:flex;justify-content:space-between;align-items:center');top.appendChild(el('b','',w.fr,'color:#ffe08a;font-size:17px'));var b=el('button','pill','🔊 Слушать');b.onclick=function(){speakFr(w.fr);};top.appendChild(b);box.appendChild(top);box.appendChild(el('div','',w.tr,'color:#a8e6cf;font-size:13px;margin:4px 0'));box.appendChild(el('p','',w.note,'font-size:13.5px;margin:6px 0'));box.appendChild(el('div','','✨ '+w.ex,'font-size:13px;color:#d9bc75;font-style:italic'));speakFr(w.fr);}
+function micFr(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,st=document.getElementById('fstat');if(!SR){if(st)st.textContent='Откройте в Chrome или Safari';return;}var r=new SR();r.lang='fr-FR';if(st)st.textContent='🎙 Слушаю... Говорите!';r.onresult=function(e){if(st)st.textContent='';sendMsg(e.results[0][0].transcript);};r.onerror=function(){var r2=new SR();r2.lang='ru-RU';r2.onresult=function(e){if(st)st.textContent='';sendMsg(e.results[0][0].transcript);};r2.start();};r.start();}
+function sendMsg(p){var inp=document.getElementById('finp'),q=(p||(inp?inp.value:'')).trim();if(!q)return;if(inp)inp.value='';CHAT.push({role:'user',text:q});CHAT.push({role:'bot',fr:'Un instant...',ru:'Антуан подбирает красивый французский ответ...'});render();var pr='Ты — интеллигентный французский наставник Антуан, с которым читательница изучает французский по книге «Маленький принц». Ответь на её реплику («'+q+'») тепло: дай красивую фразу на французском, перевод на русский и кратко объясни 1–2 слова или правило чтения (без звёздочек).';fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:pr,mode:'french',lang:'ru'})}).then(function(r){return r.json();}).then(function(d){CHAT.pop();var ans=(d.reply||'C’est merveilleux ! Как здорово у тебя получается!').replace(/\*\*/g,''),fl=ans.split('\n')[0]||'Très bien !';CHAT.push({role:'bot',fr:fl,ru:ans});render();speakFr(fl);}).catch(function(){CHAT.pop();CHAT.push({role:'bot',fr:'On ne voit bien qu’avec le cœur.',ru:'On ne voit bien qu’avec le cœur — Зорко одно лишь сердце! Попробуй произнести эту фразу плавно.'});render();speakFr('On ne voit bien qu’avec le cœur.');});}
