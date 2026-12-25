@@ -32,3 +32,60 @@
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<script>
+var AI_URL = 'https://wild-cloud-24ff.' + 'mrtvhtn.workers.dev';
+var TAB = 0, CH = 0, SOUND = false, ACTX = null, GAIN = null, TIMER = null;
+
+var WORDS = {
+  mouton: { fr: 'Dessine-moi un mouton', tr: '[дэси́н-муа́ эн муто́н]', pos: 'Повелительное наклонение + местоимение',
+    note: 'Буквально: «Нарисуй мне барашка». Обрати внимание: во французском безударная «e» в конце слова не читается, а сочетание «ou» всегда даёт чистый звук [у].',
+    ex: 'Dessine-moi une étoile — Нарисуй мне звезду.' },
+  grande: { fr: 'Les grandes personnes', tr: '[лэ гранд пэрсо́н]', pos: 'Существительное мн. числа',
+    note: 'Так Маленький принц называет взрослых — «большие люди». Конечная «s» в словах les и grandes не произносится, но именно артикль «les» [лэ] подсказывает, что их много.',
+    ex: 'Les grandes personnes ne comprennent jamais rien toutes seules — Взрослые никогда ничего не понимают сами.' },
+  apprivoiser: { fr: 'Apprivoiser', tr: '[апривуазэ́]', pos: 'Глагол 1-й группы',
+    note: 'Главное слово книги — «приручить», или, как объясняет Лис, «создать узы» (créer des liens). Буквосочетание «oi» во французском всегда читается как [уа].',
+    ex: 'Tu deviens responsable pour toujours de ce que tu as apprivoisé — Ты навсегда в ответе за тех, кого приручил.' },
+  liens: { fr: 'Créer des liens', tr: '[крээ́ дэ льен]', pos: 'Устойчивое выражение',
+    note: '«Создать узы / тонкие нити привязанности». Звук «en» в слове liens — носовой: произнеси мягкое [э] в нос, не закрывая рот на «н».',
+    ex: 'Nous avons créé des liens d’amitié — Мы связали себя узами дружбы.' },
+  essentiel: { fr: 'L’essentiel est invisible', tr: '[лэсансье́ль э тэнвизи́бль]', pos: 'Ключевая фраза притчи',
+    note: '«Самое главное невидимо». Здесь работает знаменитое французское связывание (liaison): буква «t» в слове «est» соединяется со следующим гласным «i» -> [э-тэнвизибль].',
+    ex: 'On ne voit bien qu’avec le cœur — Зорко одно лишь сердце.' },
+  coeur: { fr: 'Avec le cœur', tr: '[авэ́к лё кёр]', pos: 'Существительное муж. рода',
+    note: '«Сердцем». Буква «œu» даёт глубокий округлый звук [ё], как в слове «мёд», а буква «r» в конце произносится мягко, на выдохе.',
+    ex: 'De tout mon cœur — От всего моего сердца.' },
+  rose: { fr: 'Ma rose à moi', tr: '[ма роз а муа́]', pos: 'Разговорный эмфатический оборот',
+    note: '«Моя собственная, единственная роза». Добавление «à moi» в конце — очень красивый французский способ подчеркнуть нежность и личную принадлежность.',
+    ex: 'C’est mon secret à moi — Это мой личный секрет.' },
+  etoiles: { fr: 'Les étoiles qui rient', tr: '[лэ зэтуа́ль ки ри]', pos: 'Поэтический образ',
+    note: '«Звёзды, которые смеются». Снова слышим связывание: «les + étoiles» звучит слитно как [лэ-зэтуаль].',
+    ex: 'Tu auras des étoiles qui savent rire — У тебя будут звёзды, которые умеют смеяться.' },
+  souvenir: { fr: 'Se souvenir', tr: '[сё сувни́р]', pos: 'Возвратный глагол',
+    note: '«Вспоминать / помнить» — слово, которое объединяет «Маленького принца» и «Песнь о Жемчужине». В середине беглая «e» проглатывается: [сув-нир].',
+    ex: 'Je me souviens de mon royaume — Я помню о своём царстве.' }
+};
+
+var CHAPTERS = [
+  { num: 'Chapitre I • Глава I', title: 'Удав, слон и взрослые',
+    fr: 'Lorsque j’avais six ans j’ai vu, une fois, une magnifique image. <span class="w" onclick="showWord(\'grande\')">Les grandes personnes</span> m’ont conseillé de laisser de côté les dessins de serpents boas et de m’intéresser plutôt à la géographie et à la grammaire.',
+    ru: 'Когда мне было шесть лет, я увидел однажды удивительную картинку. Взрослые посоветовали мне оставить рисунки удавов и побольше интересоваться географией и грамматикой.' },
+  { num: 'Chapitre II • Глава II', title: 'Встреча в пустыне Сахара',
+    fr: 'J’ai ainsi vécu seul, sans personne avec qui parler véritablement, jusqu’à une panne dans le désert du Sahara. Alors une petite voix extraordinaire m’a dit : « S’il vous plaît… <span class="w" onclick="showWord(\'mouton\')">dessine-moi un mouton</span> ! »',
+    ru: 'Так я жил в одиночестве, и не с кем было по-настоящему поговорить, пока не случилась поломка в пустыне Сахара. И тогда необыкновенный голосок сказал мне: «Пожалуйста… нарисуй мне барашка!»' },
+  { num: 'Chapitre VIII • Глава VIII', title: 'Тайна единственной Розы',
+    fr: 'J’ai bien vite appris à mieux connaître cette fleur. Elle n’était pas modeste, elle était si émouvante ! Le Petit Prince comprit alors qu’elle était <span class="w" onclick="showWord(\'rose\')">sa rose à lui</span>, unique au monde.',
+    ru: 'Очень скоро я узнал этот цветок получше. Она не отличалась скромностью, но была такой трогательной! Маленький принц понял тогда, что это его собственная роза, единственная во всём мире.' },
+  { num: 'Chapitre XXI • Глава XXI (Часть 1)', title: 'Встреча с Лисом: что значит «приручить»',
+    fr: '« Je ne puis pas jouer avec toi, dit le renard. Je ne suis pas apprivoisé. — Qu’est-ce que signifie <span class="w" onclick="showWord(\'apprivoiser\')">apprivoiser</span> ? — C’est une chose trop oubliée, dit le renard. Ça signifie <span class="w" onclick="showWord(\'liens\')">créer des liens</span>… »',
+    ru: '«Я не могу с тобой играть, — сказал Лис. — Я не приручён. — А что такое приручить? — Это давно забытое понятие, — ответил Лис. — Оно означает создать узы…»' },
+  { num: 'Chapitre XXI • Глава XXI (Часть 2)', title: 'Секрет Лиса: зорко одно лишь сердце',
+    fr: '« Voici mon secret. Il est très simple : on ne voit bien qu’<span class="w" onclick="showWord(\'coeur\')">avec le cœur</span>. <span class="w" onclick="showWord(\'essentiel\')">L’essentiel est invisible</span> pour les yeux. »',
+    ru: '«Вот мой секрет, он очень прост: зорко одно лишь сердце. Самое главное глазами не увидишь».' },
+  { num: 'Chapitre XXVI • Глава XXVI', title: 'Звёзды, которые умеют смеяться',
+    fr: '« Quand tu regarderas le ciel, la nuit, puisque j’habiterai dans l’une d’elles, ce sera pour toi comme si riaient toutes les étoiles. Tu auras, toi, <span class="w" onclick="showWord(\'etoiles\')">des étoiles qui rient</span> ! »',
+    ru: '«Когда ты посмотришь ночью на небо, ведь я буду жить на одной из звёзд, для тебя все звёзды словно засмеются. У тебя будут звёзды, которые умеют смеяться!»' },
+  { num: 'Épilogue • Эпилог', title: 'Память о звёздном доме',
+    fr: 'Et si vous passez par le désert, ne vous pressez pas, attendez un peu juste sous l’étoile. Il faut toujours <span class="w" onclick="showWord(\'souvenir\')">se souvenir</span> de ce qui fait battre notre cœur.',
+    ru: 'И если вы окажетесь в пустыне, не спешите, постойте немного прямо под этой звездой. Нужно всегда помнить о том, от чего бьётся наше сердце.' }
+];
