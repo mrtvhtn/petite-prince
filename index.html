@@ -162,3 +162,120 @@ document.addEventListener('click', function(e) {
   var mid = e.target.getAttribute('data-msg');
   if (mid !== null) speakFr(CHAT[Number(mid)].fr);
 });
+function micFr() {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var st = document.getElementById('fstat');
+  if (!SR) { if (st) st.textContent = 'Для микрофона откройте в Chrome или Safari'; return; }
+  var r = new SR();
+  r.lang = 'fr-FR';
+  if (st) st.textContent = '🎙 Слушаю ваш французский... Говорите!';
+  r.onresult = function(e) { if (st) st.textContent = ''; sendMsg(e.results[0][0].transcript); };
+  r.onerror = function() {
+    var r2 = new SR(); r2.lang = 'ru-RU';
+    r2.onresult = function(e) { if (st) st.textContent = ''; sendMsg(e.results[0][0].transcript); };
+    r2.start();
+  };
+  r.start();
+}
+
+function sendMsg(preset) {
+  var inp = document.getElementById('finp');
+  var q = (preset || (inp ? inp.value : '')).trim();
+  if (!q) return;
+  if (inp) inp.value = '';
+  CHAT.push({ role: 'user', text: q });
+  CHAT.push({ role: 'bot', fr: 'Un instant...', ru: 'Антуан подбирает красивый французский ответ...' });
+  render();
+
+  var prompt = 'Ты — интеллигентный французский друг и наставник Антуан, с которым читательница изучает французский язык по книге «Маленький принц». Ответь на её реплику («' + q + '») тепло и галантно: дай естественную фразу на красивом французском языке, сразу дай точный перевод на русский и кратко объясни 1–2 интересных слова или правила чтения (без звёздочек).';
+
+  fetch(AI_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: prompt, mode: 'french', lang: 'ru' })
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(d) {
+    CHAT.pop();
+    var ans = (d.reply || 'C’est merveilleux ! Как здорово у тебя получается!').replace(/\*\*/g, '');
+    var firstLine = ans.split('\n')[0] || 'Très bien !';
+    CHAT.push({ role: 'bot', fr: firstLine, ru: ans });
+    render();
+    speakFr(firstLine);
+  })
+  .catch(function() {
+    CHAT.pop();
+    var fb = 'On ne voit bien qu’avec le cœur — Зорко одно лишь сердце! Попробуй произнести эту фразу вслух, связывая слова плавно.';
+    CHAT.push({ role: 'bot', fr: 'On ne voit bien qu’avec le cœur.', ru: fb });
+    render();
+    speakFr('On ne voit bien qu’avec le cœur.');
+  });
+}
+
+function render() {
+  var app = document.getElementById('app');
+  var c = CHAPTERS[CH];
+  var body = '';
+
+  if (TAB === 0) {
+    body = '<div class="card">'
+      + '<div class="sub">' + c.num + '</div>'
+      + '<h2 style="color:#ffe08a;margin:4px 0 8px;font-weight:normal;text-align:center">' + c.title + '</h2>'
+      + '<div style="text-align:center;margin-bottom:8px">'
+      + '<button class="btn" onclick="speakFr(CHAPTERS[CH].fr)">🔊 Слушать главу на французском</button>'
+      + '</div>'
+      + '<div style="text-align:center;font-size:12px;color:#cbb994">Нажмите на любое золотое слово в тексте, чтобы разобрать его с наставником</div>'
+      + '<div class="bilingual">'
+      + '<div class="col-fr">' + c.fr + '</div>'
+      + '<div class="col-ru">' + c.ru + '</div>'
+      + '</div>'
+      + '<div id="wcard" class="mentor" style="display:none"></div>'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">'
+      + '<button class="pill" onclick="CH--;render()" ' + (CH === 0 ? 'disabled style="opacity:.3"' : '') + '>← Предыдущая</button>'
+      + '<span style="font-size:12.5px;color:#cbb994">Глава ' + (CH + 1) + ' из ' + CHAPTERS.length + '</span>'
+      + '<button class="pill" onclick="CH++;render()" ' + (CH === CHAPTERS.length - 1 ? 'disabled style="opacity:.3"' : '') + '>Следующая →</button>'
+      + '</div></div>';
+  } else if (TAB === 1) {
+    var msgs = CHAT.map(function(m, i) {
+      if (m.role === 'user') return '<div class="msg-u"><span>' + m.text + '</span></div>';
+      return '<div class="msg-b"><div style="display:flex;justify-content:space-between;align-items:center">'
+        + '<b style="color:#ffe08a;font-size:15px">' + m.fr + '</b>'
+        + '<button class="pill" style="padding:2px 8px;font-size:11px" data-msg="' + i + '">🔊</button></div>'
+        + '<div style="font-size:13.5px;color:#efe8dc;margin-top:5px;line-height:1.5">' + m.ru + '</div></div>';
+    }).join('');
+    body = '<div class="card"><div class="sub">Салон французской речи • Беседа с Антуаном</div>'
+      + '<div style="max-height:280px;overflow-y:auto;padding-right:4px">' + msgs + '</div>'
+      + '<div id="fstat" style="font-size:12px;color:#a8e6cf;margin:6px 0"></div>'
+      + '<div style="margin:6px 0">' + CHIPS.map(function(x, i) { return '<button class="pill" style="margin:2px;font-size:11.5px" data-chip="' + i + '">' + x + '</button>'; }).join('') + '</div>'
+      + '<form onsubmit="event.preventDefault();sendMsg()" style="display:flex;gap:6px;margin-top:8px">'
+      + '<button type="button" class="pill" onclick="micFr()">🎙</button>'
+      + '<input id="finp" placeholder="Напиши или скажи по-французски / по-русски..." style="flex:1;padding:10px;border-radius:12px;border:1px solid #c9a654;background:#070d19;color:#ffe08a;font-family:Georgia,serif;font-size:14px">'
+      + '<button type="submit" class="btn" style="padding:8px 16px">➤</button>'
+      + '</form></div>';
+  } else {
+    var list = Object.keys(WORDS).map(function(k) {
+      var w = WORDS[k];
+      return '<div style="padding:10px;border-bottom:1px solid rgba(201,166,84,.25)">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center">'
+        + '<b style="color:#ffe08a">' + w.fr + '</b>'
+        + '<button class="pill" style="padding:2px 8px;font-size:11px" data-say="' + k + '">🔊</button></div>'
+        + '<div style="font-size:12px;color:#a8e6cf">' + w.tr + '</div>'
+        + '<div style="font-size:13px;color:#dfd6c7;margin-top:3px">' + w.note + '</div></div>';
+    }).join('');
+    body = '<div class="card"><div class="sub">Золотой словарь «Маленького принца»</div>' + list + '</div>';
+  }
+
+  var tabs = ['1. Книга и разбор', '2. Салон (Диалог)', '3. Золотой словарь'];
+  app.innerHTML = '<div class="bar">'
+    + '<button class="pill ' + (SOUND ? 'on' : '') + '" onclick="toggleSound()">' + (SOUND ? '✨ Звёзды и ветер: ВКЛ' : '✨ Звёзды и ветер') + '</button>'
+    + '<span style="font-size:12px;color:#cbb994">Подарок для Ларисы • Французский салон</span>'
+    + '</div>'
+    + '<div class="sub">Antoine de Saint-Exupéry • Édition Bilingue</div>'
+    + '<h1>Le Petit Prince • Маленький принц</h1>'
+    + '<div class="tabs">' + tabs.map(function(t, i) { return '<div class="tab ' + (TAB === i ? 'act' : '') + '" onclick="TAB=' + i + ';render()">' + t + '</div>'; }).join('') + '</div>'
+    + body;
+}
+render();
+</script>
+</body>
+</html>
