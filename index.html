@@ -88,3 +88,77 @@ var CHAPTERS = [
     fr: 'Et si vous passez par le désert, ne vous pressez pas, attendez un peu juste sous l’étoile. Il faut toujours <span class="w" data-w="souvenir">se souvenir</span> de ce qui fait battre notre cœur.',
     ru: 'И если вы окажетесь в пустыне, не спешите, постойте немного прямо под этой звездой. Нужно всегда помнить о том, от чего бьётся наше сердце.' }
 ];
+var CHAT = [
+  { role: 'bot',
+    fr: 'Bonsoir, ma chère amie ! Je suis Antoine, ton compagnon de lecture.',
+    ru: 'Добрый вечер, мой дорогой друг! Я Антуан, твой собеседник в этом книжном салоне. Напиши или скажи в микрофон 🎙 любую фразу на русском или французском — мы разберём слова из главы и потренируем красивое произношение!' }
+];
+
+var CHIPS = ['Bonjour Antoine !', 'Как сказать «Я тебя приручил»?', 'Объясни связывание слов', 'Поговори со мной о звёздах'];
+
+function toggleSound() {
+  if (!SOUND) {
+    if (!ACTX) {
+      ACTX = new (window.AudioContext || window.webkitAudioContext)();
+      var b = ACTX.createBuffer(1, ACTX.sampleRate * 4, ACTX.sampleRate), d = b.getChannelData(0), l = 0;
+      for (var i = 0; i < d.length; i++) { var w = Math.random() * 2 - 1; d[i] = (l + 0.02 * w) / 1.02; l = d[i]; d[i] *= 1.5; }
+      var s = ACTX.createBufferSource(); s.buffer = b; s.loop = true;
+      var f = ACTX.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 280;
+      GAIN = ACTX.createGain(); GAIN.gain.value = 0.03;
+      s.connect(f); f.connect(GAIN); GAIN.connect(ACTX.destination); s.start();
+    }
+    if (ACTX.state === 'suspended') ACTX.resume();
+    SOUND = true;
+    var notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
+    TIMER = setInterval(function() {
+      if (!SOUND || !ACTX) return;
+      var o = ACTX.createOscillator(), g = ACTX.createGain();
+      o.type = 'sine'; o.frequency.value = notes[Math.floor(Math.random() * notes.length)];
+      g.gain.setValueAtTime(0.0001, ACTX.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.015, ACTX.currentTime + 0.2);
+      g.gain.exponentialRampToValueAtTime(0.0001, ACTX.currentTime + 3.0);
+      o.connect(g); g.connect(ACTX.destination); o.start(); o.stop(ACTX.currentTime + 3.1);
+    }, 3400);
+  } else {
+    SOUND = false; clearInterval(TIMER); if (GAIN) GAIN.gain.value = 0.0001;
+  }
+  render();
+}
+
+function speakFr(text) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  var clean = String(text || '').replace(/<[^>]+>/g, '').replace(/[*#_`~]/g, '');
+  var u = new SpeechSynthesisUtterance(clean);
+  u.lang = 'fr-FR';
+  var vs = window.speechSynthesis.getVoices();
+  var fr = vs.filter(function(v) { return v.lang.indexOf('fr') !== -1; })[0];
+  if (fr) u.voice = fr;
+  u.rate = 0.88;
+  window.speechSynthesis.speak(u);
+}
+
+function showWord(id) {
+  var w = WORDS[id];
+  if (!w) return;
+  var box = document.getElementById('wcard');
+  box.style.display = 'block';
+  box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center">'
+    + '<b style="color:#ffe08a;font-size:17px">' + w.fr + '</b>'
+    + '<button class="pill" data-say="' + id + '">🔊 Слушать по-французски</button></div>'
+    + '<div style="color:#a8e6cf;font-size:13px;margin:4px 0">' + w.tr + ' • <i>' + w.pos + '</i></div>'
+    + '<p style="font-size:13.5px;margin:6px 0;line-height:1.5">' + w.note + '</p>'
+    + '<div style="font-size:13px;color:#d9bc75;background:rgba(255,255,255,.04);padding:8px;border-radius:8px">✨ В речи: <i>' + w.ex + '</i></div>';
+  speakFr(w.fr);
+}
+
+document.addEventListener('click', function(e) {
+  var wid = e.target.getAttribute('data-w');
+  if (wid) showWord(wid);
+  var sid = e.target.getAttribute('data-say');
+  if (sid && WORDS[sid]) speakFr(WORDS[sid].fr);
+  var cid = e.target.getAttribute('data-chip');
+  if (cid !== null) sendMsg(CHIPS[Number(cid)]);
+  var mid = e.target.getAttribute('data-msg');
+  if (mid !== null) speakFr(CHAT[Number(mid)].fr);
+});
